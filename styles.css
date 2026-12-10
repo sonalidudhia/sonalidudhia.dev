@@ -836,6 +836,20 @@ body.dark-mode .article-body table th {
     background: rgba(2, 6, 23, 0.55);
 }
 
+.article-figure {
+    margin: 1.2rem 0;
+}
+
+.article-figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    background: #fff;
+}
+
+.article-figure figcaption,
 .article-video figcaption {
     color: var(--text-secondary);
     font-size: 0.85rem;

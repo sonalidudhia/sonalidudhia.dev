@@ -151,6 +151,12 @@
                     finds out when a customer asks why. Splitcheck lists those products and moves all of a product's
                     variants into one profile with one click.
                 </p>
+                <figure class="article-figure">
+                    <img src="../assets/blog/splitcheck-scan-results.jpg" width="1600" height="900" loading="lazy"
+                        alt="Splitcheck's scan summary: 17 products scanned, 2 with mixed shipping profiles, 15 with a single profile, and a table listing the two mixed products.">
+                    <figcaption>A scan on my test store. The screenshot is from before the app was renamed
+                        Splitcheck.</figcaption>
+                </figure>
                 <p>
                     It's Laravel 12 on PHP 8.4, with Blade, Shopify's Polaris web components and App Bridge loaded from
                     a CDN, so there's no npm build. A scan asks Shopify for a Bulk Operation, waits for it to finish,
@@ -188,9 +194,14 @@
                         on the organization. By default it only emails alerts; turn on <strong>Stop all
                         compute</strong> if you want a hard cap.</li>
                 </ul>
+                <figure class="article-figure">
+                    <img src="../assets/blog/splitcheck-laravel-cloud-architecture.svg" width="900" height="430"
+                        loading="lazy"
+                        alt="Diagram: the merchant and Shopify talk to the app on Laravel Cloud. The app uses Serverless Postgres and dispatches a parse job to a Flex managed queue. The job downloads Shopify's bulk result and stores a summary. If no worker starts the job in 30 seconds, the app parses inline.">
+                    <figcaption>How the pieces fit. The app and the queue both scale to zero.</figcaption>
+                </figure>
                 <p>
                     The total stays under $5 a month.
-                    <!-- TODO: add a cropped screenshot of the Cloud usage page here (hide the org name and IDs). -->
                     Prices change, so check the
                     <a href="https://laravel.com/cloud/pricing" target="_blank" rel="sponsored noopener">Laravel Cloud pricing page</a> rather than
                     trusting my number.
@@ -358,7 +369,6 @@ php artisan view:cache</code></pre>
                 </p>
                 <p>
                     Disclosure: I built Splitcheck. The scan is free and Pro is $4.99 a month.
-                    <!-- TODO: Replace with the Shopify App Store listing URL. -->
                     Details are on the
                     <a href="https://shipping-profile-checker-production-fsyg6q.laravel.cloud/support" target="_blank"
                         rel="noopener">Splitcheck support page</a>. For what the Markets change means for merchants,

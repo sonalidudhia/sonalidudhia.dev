@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-labelledby="t d">
+  <title id="t">Splitcheck on Laravel Cloud</title>
+  <desc id="d">The merchant's browser and Shopify talk to the app on Laravel Cloud. The app stores data in Serverless Postgres and dispatches a parse job to a Flex managed queue. The job downloads Shopify's bulk result file and stores a summary. If no worker starts the job within 30 seconds, the app parses inline.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#52525b"/>
+    </marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#ea580c"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #18181b; }
+      .h { font-size: 15px; font-weight: 600; }
+      .s { font-size: 12.5px; fill: #52525b; }
+      .l { font-size: 12px; fill: #3f3f46; }
+      .lo { font-size: 12px; fill: #c2410c; }
+      .box { fill: #ffffff; stroke: #d4d4d8; stroke-width: 1.2; }
+      .ext { fill: #f4f4f5; stroke: #d4d4d8; stroke-width: 1.2; }
+      .ln { stroke: #52525b; stroke-width: 1.4; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="900" height="430" fill="#ffffff"/>
+
+  <!-- Laravel Cloud region -->
+  <rect x="290" y="16" width="590" height="398" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <text x="308" y="40" class="h" style="fill:#c2410c">Laravel Cloud</text>
+
+  <!-- Outside -->
+  <rect x="20" y="62" width="210" height="86" rx="10" class="ext"/>
+  <text x="38" y="92" class="h">Merchant</text>
+  <text x="38" y="113" class="s">Shopify admin,</text>
+  <text x="38" y="131" class="s">embedded app page</text>
+
+  <rect x="20" y="262" width="210" height="96" rx="10" class="ext"/>
+  <text x="38" y="292" class="h">Shopify</text>
+  <text x="38" y="313" class="s">Admin API, Bulk Operations,</text>
+  <text x="38" y="331" class="s">webhooks</text>
+
+  <!-- Inside Cloud -->
+  <rect x="320" y="62" width="220" height="86" rx="10" class="box"/>
+  <text x="338" y="92" class="h">App</text>
+  <text x="338" y="113" class="s">flex-512mb, scale to zero</text>
+  <text x="338" y="131" class="s">Laravel 12, PHP 8.4</text>
+
+  <rect x="630" y="62" width="220" height="86" rx="10" class="box"/>
+  <text x="648" y="92" class="h">Serverless Postgres</text>
+  <text x="648" y="113" class="s">shops, scans, tokens,</text>
+  <text x="648" y="131" class="s">cache</text>
+
+  <rect x="320" y="262" width="220" height="96" rx="10" class="box"/>
+  <text x="338" y="292" class="h">Managed queue (Flex)</text>
+  <text x="338" y="313" class="s">scales to zero,</text>
+  <text x="338" y="331" class="s">jobs stop after 90 s</text>
+
+  <rect x="630" y="262" width="220" height="96" rx="10" class="box"/>
+  <text x="648" y="292" class="h">ParseScanResult job</text>
+  <text x="648" y="313" class="s">counts profiles per product;</text>
+  <text x="648" y="331" class="s">0.42 s for 102,043 variants</text>
+
+  <!-- Merchant -> App -->
+  <path d="M230 105H318" class="ln" marker-end="url(#a)"/>
+  <text x="240" y="90" class="l">polls</text>
+  <text x="240" y="125" class="l">every 3 s</text>
+
+  <!-- Shopify -> App (webhooks) -->
+  <path d="M230 280L318 140" class="ln" marker-end="url(#a)"/>
+  <text x="196" y="206" class="l">webhooks</text>
+  <text x="196" y="221" class="l">(5 s limit)</text>
+
+  <!-- App -> Postgres -->
+  <path d="M540 105H628" class="ln" marker-end="url(#a)"/>
+
+  <!-- App -> Queue -->
+  <path d="M430 148V260" class="ln" marker-end="url(#a)"/>
+  <text x="438" y="210" class="l">dispatch</text>
+
+  <!-- Queue -> Parse -->
+  <path d="M540 310H628" class="ln" marker-end="url(#a)"/>
+
+  <!-- Parse -> Postgres -->
+  <path d="M740 262V150" class="ln" marker-end="url(#a)"/>
+  <text x="748" y="210" class="l">store summary</text>
+
+  <!-- Inline fallback -->
+  <path d="M540 140L636 260" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="5 4" fill="none" marker-end="url(#ao)"/>
+  <text x="602" y="172" class="lo">inline parse if</text>
+  <text x="602" y="187" class="lo">no worker in 30 s</text>
+
+  <!-- Shopify bulk result -> Parse -->
+  <path d="M125 358V392H740V360" class="ln" marker-end="url(#a)"/>
+  <text x="330" y="386" class="l">downloads the Bulk Operation result (JSONL)</text>
+</svg>
