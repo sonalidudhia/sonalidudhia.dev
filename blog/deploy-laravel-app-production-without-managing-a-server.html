@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Deploy Laravel Without Managing a Server | Sonali Dudhia</title>
+
+    <meta name="description"
+        content="A real Laravel 12 Shopify app in production on Laravel Cloud with no server to manage: scale-to-zero compute, Serverless Postgres and a managed queue for under $5 a month, plus the three things that broke.">
+    <meta name="keywords"
+        content="deploy Laravel to production, Laravel without a server, Laravel Cloud, Shopify app Laravel, Laravel Cloud pricing, scale to zero, serverless Postgres, Laravel queue, Shopify webhooks">
+    <meta name="author" content="Sonali Dudhia">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url"
+        content="https://sonalidudhia.dev/blog/deploy-laravel-app-production-without-managing-a-server.html">
+    <meta property="og:title" content="Deploying a Laravel Shopify App to Production Without Managing a Server">
+    <meta property="og:description"
+        content="A real Laravel 12 Shopify app in production on Laravel Cloud with no server to manage: scale-to-zero compute, Serverless Postgres and a managed queue for under $5 a month, plus the three things that broke.">
+    <meta property="og:image" content="https://sonalidudhia.dev/assets/profile.jpeg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url"
+        content="https://sonalidudhia.dev/blog/deploy-laravel-app-production-without-managing-a-server.html">
+    <meta name="twitter:title" content="Deploying a Laravel Shopify App to Production Without Managing a Server">
+    <meta name="twitter:description"
+        content="A real Laravel 12 Shopify app in production on Laravel Cloud with no server to manage: scale-to-zero compute, Serverless Postgres and a managed queue for under $5 a month, plus the three things that broke.">
+    <meta name="twitter:image" content="https://sonalidudhia.dev/assets/profile.jpeg">
+
+    <meta name="theme-color" content="#f97316">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="canonical"
+        href="https://sonalidudhia.dev/blog/deploy-laravel-app-production-without-managing-a-server.html">
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": "Deploying a Laravel Shopify App to Production Without Managing a Server",
+            "datePublished": "2026-12-10",
+            "dateModified": "2026-12-10",
+            "author": {
+                "@type": "Person",
+                "name": "Sonali Dudhia"
+            },
+            "publisher": {
+                "@type": "Person",
+                "name": "Sonali Dudhia"
+            },
+            "description": "A real Laravel 12 Shopify app in production on Laravel Cloud with no server to manage: scale-to-zero compute, Serverless Postgres and a managed queue for under $5 a month, plus the three things that broke.",
+            "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "https://sonalidudhia.dev/blog/deploy-laravel-app-production-without-managing-a-server.html"
+            }
+        }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="blog-theme">
+    <div class="top-controls">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+            <svg class="sun-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+                </path>
+            </svg>
+            <svg class="moon-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            </svg>
+        </button>
+
+        <a href="../index.html" class="blog-btn" aria-label="Back to home">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 10.5L12 3l9 7.5M5 9.2V21h14V9.2"></path>
+            </svg>
+            <span>Home</span>
+        </a>
+
+        <a href="../blog.html" class="blog-btn" aria-label="Back to blog list">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h9l5 5v11a2 2 0 01-2 2z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 3v6h6"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 13h8M8 17h8"></path>
+            </svg>
+            <span>Blog</span>
+        </a>
+
+        <a href="../about.html" class="blog-btn" aria-label="About me">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span>About</span>
+        </a>
+
+        <a href="https://github.com/sonalidudhia/sonalidudhia.dev" target="_blank" class="source-btn"
+            aria-label="View source code on GitHub">
+            <svg fill="currentColor" viewBox="0 0 24 24">
+                <path
+                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+            </svg>
+            <span>GitHub</span>
+        </a>
+    </div>
+
+    <main class="blog-article">
+        <article class="article-shell">
+            <header class="article-header">
+                <p class="blog-kicker">Laravel Cloud x Shopify</p>
+                <h1>Deploying a Laravel Shopify App to Production Without Managing a Server</h1>
+                <p class="post-meta">By Sonali Dudhia • December 10, 2026 • 7 min read</p>
+                <div class="post-tag-row">
+                    <span class="post-tag">Laravel</span>
+                    <span class="post-tag">Laravel Cloud</span>
+                    <span class="post-tag">Shopify</span>
+                    <span class="post-tag">Deployment</span>
+                </div>
+            </header>
+
+            <section class="article-body">
+                <p class="post-disclosure"><strong>Ad:</strong> I wrote this post for the Laravel Cloud Writer
+                    Program. If Laravel accepts it, I get $100 in Cloud credits. The views are my own.</p>
+
+                <p>
+                    On 16 October I had a folder of server config ready for my first Shopify app: an Nginx site, a
+                    Supervisor program for the queue worker, and a release-based deploy script. Within a week I had
+                    deployed to Laravel Cloud instead, and I never used any of it. Here's how that deploy works, what it
+                    costs, and three things I got wrong.
+                </p>
+
+                <h2>The app</h2>
+                <p>
+                    Splitcheck finds Shopify products whose variants sit in different shipping profiles. A t-shirt's
+                    small size ships at one rate and its large size at another, usually by accident, and the merchant
+                    finds out when a customer asks why. Splitcheck lists those products and moves all of a product's
+                    variants into one profile with one click.
+                </p>
+                <p>
+                    It's Laravel 12 on PHP 8.4, with Blade, Shopify's Polaris web components and App Bridge loaded from
+                    a CDN, so there's no npm build. A scan asks Shopify for a Bulk Operation, waits for it to finish,
+                    then one queued job (<code>ParseScanResult</code>) downloads the JSONL result and counts the
+                    profiles per product.
+                </p>
+
+                <h2>Why I didn't want a server</h2>
+                <p>
+                    I had two reasons. The first is that the app is idle almost all day. A merchant installs it, runs a
+                    scan, fixes a few products and leaves. A VPS costs the same at 3 a.m. as it does during a scan.
+                </p>
+                <p>
+                    The second is that the app may not live long. On 10 October my new development store opened with
+                    shipping already moved to Markets, and switching it back showed a banner: "Shipping is moving to
+                    Markets on July 1, 2027". Once a store moves, shipping
+                    profiles stop driving checkout and Splitcheck has nothing to fix. I didn't want a fixed monthly bill
+                    and a server to patch for an app that might be retired in nine months.
+                </p>
+                <p>
+                    <a href="https://laravel.com/cloud" target="_blank" rel="sponsored noopener">Laravel Cloud</a> fit that. I push to GitHub, it builds and
+                    deploys, and the app can <a href="https://laravel.com/cloud/docs/compute#scale-to-zero" target="_blank" rel="noopener">scale to zero</a> when nobody is using
+                    it. Compute that's asleep isn't billed.
+                </p>
+
+                <h2>What I run and what it costs</h2>
+                <ul>
+                    <li><strong>App:</strong> one <code>flex-512mb</code> instance with Scale to zero on.</li>
+                    <li><strong>Database:</strong> <a href="https://laravel.com/cloud/docs/resources/databases/postgres" target="_blank" rel="noopener">Serverless Postgres</a>.
+                        I develop on MySQL; Eloquent and the migrations covered the difference and I changed no
+                        code.</li>
+                    <li><strong>Queue:</strong> a <a href="https://laravel.com/cloud/docs/queues" target="_blank" rel="noopener">managed queue</a> on the Flex class, which also
+                        scales to zero.</li>
+                    <li><strong>Safety net:</strong> a <a href="https://laravel.com/cloud/docs/spending-limits" target="_blank" rel="noopener">spending limit</a> of $10&ndash;12
+                        on the organization. By default it only emails alerts; turn on <strong>Stop all
+                        compute</strong> if you want a hard cap.</li>
+                </ul>
+                <p>
+                    The total stays under $5 a month.
+                    <!-- TODO: add a cropped screenshot of the Cloud usage page here (hide the org name and IDs). -->
+                    Prices change, so check the
+                    <a href="https://laravel.com/cloud/pricing" target="_blank" rel="sponsored noopener">Laravel Cloud pricing page</a> rather than
+                    trusting my number.
+                </p>
+                <p>
+                    I once waited 20 seconds for a first API call in development, so I measured. On 10 December the first request to <code>/up</code> took 1.3 seconds and the next three took about
+                    0.3 seconds each, measured from Mumbai. Inside the Shopify admin, an extra second on the first load
+                    is fine.
+                </p>
+
+                <h2>Mistake 1: my queue settings were written for a VPS</h2>
+                <p>
+                    The parse job declares a 10-minute timeout, and I had raised the database queue's
+                    <code>retry_after</code> to 660 seconds so a slow parse couldn't be picked up and run twice:
+                </p>
+                <pre><code>// config/queue.php, 'database' connection
+// Must exceed the longest job timeout (ParseScanResult: 600 s)
+'retry_after' =&gt; (int) env('DB_QUEUE_RETRY_AFTER', 660),
+
+// app/Jobs/ParseScanResult.php
+public int $timeout = 600;</code></pre>
+                <p>
+                    That's correct for Supervisor on a VPS. While writing this post I read Cloud's queue docs
+                    properly, and none of it applies to a managed queue:
+                </p>
+                <ul>
+                    <li>Attaching a managed queue sets <code>QUEUE_CONNECTION=cloud</code>. Every job dispatched
+                        without an explicit connection goes there, so the <code>database</code> connection's
+                        <code>retry_after</code> is never read.</li>
+                    <li>Cloud handles redelivery itself. It extends a running job's visibility timeout in three-minute
+                        steps and redelivers a job if its worker crashes or stops.</li>
+                    <li>On the <a href="https://laravel.com/cloud/docs/queues#compute-classes" target="_blank" rel="noopener">Flex class</a>, a job can run for
+                        <strong>90 seconds at most</strong>. Mine asked for 600. Longer jobs need a Pro queue, which
+                        never scales to zero and isn't available on the Starter plan.</li>
+                    <li>Managed queues need <code>aws/aws-sdk-php</code> in <code>composer.json</code>. My app
+                        didn't have it. My first thought was that I'd need an AWS account. You don't: it's only the
+                        PHP client, and Cloud runs the queue and injects the credentials.</li>
+                </ul>
+                <p>
+                    The 90-second limit looks alarming, but my own benchmark says it's fine. On 16 October I generated a test
+                    store with 20,000 products and 102,043 variants, including one product at Shopify's 2,048-variant
+                    maximum. Parsing the result took 0.42 seconds and peaked at 28 MB of memory. So I changed the code to match: the job's timeout is now 85 seconds and the SDK is
+                    installed.
+                </p>
+                <p>
+                    One piece of VPS thinking survived. If no worker has picked up the parse job within 30 seconds, the
+                    next poll from the browser parses the file inline (simplified):
+                </p>
+                <pre><code>// No worker picked the job up (none running, or asleep): parse in this request instead.
+if ($scan-&gt;parse_started_at === null
+    &amp;&amp; $scan-&gt;updated_at-&gt;lt(now()-&gt;subSeconds(self::INLINE_PARSE_AFTER_SECONDS))) {
+    ParseScanResult::dispatchSync($scan-&gt;id, $scan-&gt;result_url);
+
+    return $scan-&gt;refresh();
+}</code></pre>
+                <p>
+                    The job claims the scan with a conditional update before it starts, so the worker and the inline
+                    path can't both process it. Cloud says a Flex queue picks up a job within a second of waking, so
+                    this should rarely fire. I kept it: a merchant watching a progress bar shouldn't depend on a worker
+                    being awake, on any host.
+                </p>
+
+                <h2>Mistake 2: log redaction that never ran</h2>
+                <p>
+                    Shopify access tokens start with <code>shpat_</code> and refresh tokens with <code>shprt_</code>,
+                    and I never want either in a log. I'd written a Monolog processor that masks them, and attached it as a tap
+                    on the <code>single</code> and <code>daily</code> channels.
+                </p>
+                <p>
+                    Cloud uses its own log channel, so in production those taps would never have run. Nothing fails
+                    and nothing warns you. I caught it while writing my Cloud deploy notes, and the fix was one
+                    line in <code>AppServiceProvider</code>: push the processor onto the default logger,
+                    which sits in front of whichever channel is active.
+                </p>
+                <pre><code>public function boot(): void
+{
+    // Covers every handler: files locally, Laravel Cloud's log channel in production.
+    Log::getLogger()-&gt;pushProcessor(new RedactSecrets);
+}</code></pre>
+
+                <h2>Mistake 3: one CLI command reset my production config</h2>
+                <p>
+                    A Shopify app's settings live in a TOML file that <code>shopify app deploy</code> pushes to Shopify.
+                    On 22 October I moved the production app to a different Partner organization and ran
+                    <code>shopify app config link</code> again. It rewrote <code>shopify.app.production.toml</code>
+                    with defaults:
+                </p>
+                <pre><code>-application_url = "https://shipping-profile-checker-production-….laravel.cloud/"
++application_url = "https://example.com"
+-automatically_update_urls_on_dev = false
++automatically_update_urls_on_dev = true
+-redirect_urls = [ "https://shipping-profile-checker-production-….laravel.cloud/" ]
++redirect_urls = [ "https://example.com/api/auth" ]
+-  [[webhooks.subscriptions]]
+-  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]</code></pre>
+                <p>
+                    It also removed the <code>app/uninstalled</code> webhook and changed the webhook API version. With
+                    automatic URL updates back on, one <code>shopify app dev</code> session would have pointed the live
+                    app at a tunnel on my laptop. And without the three compliance webhooks, Shopify won't approve an
+                    app for the App Store. Because the TOML is committed, the damage showed up in <code>git diff</code>
+                    and I restored it within a minute.
+                </p>
+                <p>
+                    Two habits came out of it. Keep a separate Shopify app, with its own config file, for production.
+                    And read the diff after every <code>config link</code>.
+                </p>
+
+                <h2>Webhooks on a sleeping app</h2>
+                <p>
+                    If the app is asleep when Shopify sends a webhook, that request wakes it. Shopify waits up to five
+                    seconds and retries failed deliveries, so a short wake-up is fine if the handler does little. Mine checks the HMAC, updates one row and returns 200. On
+                    <code>app/uninstalled</code> it deletes the access and refresh tokens but keeps the shop row, so a
+                    quick reinstall works. While recording the demo video I found that a reinstalled shop still showed
+                    as Pro for up to five minutes, because the plan was cached. Both <code>app/uninstalled</code> and
+                    <code>shop/redact</code> now clear that cache.
+                </p>
+
+                <h2>Deploying your own, step by step</h2>
+                <p>
+                    This assumes the app already runs locally with <code>shopify app dev</code>. These are the build
+                    commands I use, without the default npm lines:
+                </p>
+                <pre><code>composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache</code></pre>
+                <ol>
+                    <li>Push the app to GitHub and create an application in Laravel Cloud from that repository. The
+                        <a href="https://laravel.com/cloud/docs/quickstart" target="_blank" rel="noopener">Cloud quickstart</a> walks through connecting the repo.</li>
+                    <li>Set a spending limit under Organization &gt; Settings &gt; Billing before anything else, and
+                        decide whether it should only alert or also stop compute.</li>
+                    <li>On the environment's App cluster, pick <code>flex-512mb</code>, turn on Scale to zero, save
+                        and redeploy.</li>
+                    <li>Paste the build commands above. Set the deploy command to
+                        <code>php artisan migrate --force</code>.</li>
+                    <li>Run <code>composer require aws/aws-sdk-php</code> and keep every job under 90 seconds. Then add
+                        Serverless Postgres and a managed queue and attach both. Cloud fills in the connection
+                        variables.</li>
+                    <li>Add your own <a href="https://laravel.com/cloud/docs/environments" target="_blank" rel="noopener">environment variables</a>: <code>APP_ENV</code>,
+                        <code>APP_DEBUG=false</code>, <code>LOG_LEVEL=info</code>, <code>CACHE_STORE=database</code>,
+                        <code>SESSION_DRIVER=array</code> (an embedded app authenticates every request with a session
+                        token, not a cookie) and your Shopify API version. Deploy once to get the environment's
+                        URL.</li>
+                    <li>Create a separate production app with <code>shopify app config link</code> and name the config
+                        <code>production</code>. In <code>shopify.app.production.toml</code>, set
+                        <code>application_url</code> and <code>redirect_urls</code> to the Cloud URL and
+                        <code>automatically_update_urls_on_dev = false</code>. Then run
+                        <code>shopify app deploy --config production</code>.</li>
+                    <li>Copy that app's client ID and secret into <code>SHOPIFY_API_KEY</code> and
+                        <code>SHOPIFY_API_SECRET</code>, mark the secret as secret, and redeploy.</li>
+                </ol>
+                <p>
+                    After every deploy I check three things: <code>/up</code> returns 200, a scan completes on a
+                    development store, and
+                    <code>shopify app webhook trigger --config production --topic shop/redact</code> shows up in the
+                    Cloud logs.
+                </p>
+
+                <h2>Where it's heading</h2>
+                <p>
+                    Splitcheck has an expiry date. Shopify moves every store to Markets shipping by 1 July 2027, and on
+                    stores that have already moved, the app steps aside and says there's nothing to check. If it turns
+                    into a Markets-aware app or gets switched off, there's no server to wind down, just one environment
+                    that already sleeps most of the day.
+                </p>
+                <p>
+                    Disclosure: I built Splitcheck. The scan is free and Pro is $4.99 a month.
+                    <!-- TODO: Replace with the Shopify App Store listing URL. -->
+                    Details are on the
+                    <a href="https://shipping-profile-checker-production-fsyg6q.laravel.cloud/support" target="_blank"
+                        rel="noopener">Splitcheck support page</a>. For what the Markets change means for merchants,
+                    read <a href="shopify-markets-shipping-shipping-profiles-july-2027.html">Shopify Is Moving Shipping
+                    to Markets by July 2027</a>.
+                </p>
+            </section>
+
+            <footer class="article-cta">
+                <p>Browse all posts on <a href="../blog.html">the blog index</a>.</p>
+            </footer>
+        </article>
+    </main>
+
+    <script src="../script.js"></script>
+    <script data-goatcounter="https://sonalidudhia.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+
+</html>

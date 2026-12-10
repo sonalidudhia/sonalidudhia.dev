@@ -2,6 +2,16 @@
 // Keep date format as YYYY-MM-DD for stable sorting.
 window.BLOG_POSTS = [
   {
+    slug: "deploy-laravel-app-production-without-managing-a-server",
+    title: "Deploying a Laravel Shopify App to Production Without Managing a Server",
+    excerpt:
+      "How I deployed a live Laravel 12 Shopify app to Laravel Cloud for under $5 a month, and three mistakes: VPS-era queue settings, log redaction that never ran, and a CLI command that reset my production config.",
+    publishedAt: "2026-12-10",
+    readTime: "7 min read",
+    tags: ["Laravel", "Laravel Cloud", "Shopify", "Deployment"],
+    path: "blog/deploy-laravel-app-production-without-managing-a-server.html"
+  },
+  {
     slug: "shopify-markets-shipping-shipping-profiles-july-2027",
     title: "Shopify Is Moving Shipping to Markets by July 2027: What Changes for Your Shipping Profiles",
     excerpt:
